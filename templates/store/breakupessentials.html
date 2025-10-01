@@ -1,0 +1,134 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Breakup Essentials</title>
+    <link rel="stylesheet" href="{% static 'store/css/styles.css' %}" />
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  </head>
+
+  <body>
+    <header>
+      <div class="navbar">
+        <div class="nav-right">
+          <a href="{% url 'index' %}">
+            <img
+              src="{% static 'store/Images/CODING/Group 13.png' %}"
+              alt="Breakup Store Logo"
+              style="width: 100px; height: 100px"
+            />
+          </a>
+          <a href="{% url 'index' %}" class="nav-link">Home</a>
+          <a href="{% url 'breakupessentials' %}" class="nav-link active"
+            >Breakup Essentials</a
+          >
+          <a href="{% url 'signup' %}" class="nav-link">Sign in/Sign up</a>
+          <a href="{% url 'contact' %}" class="nav-link">Contact us</a>
+        </div>
+        <div class="nav-right">
+          <a href="{% url 'cart' %}">
+            <img
+              src="https://img.icons8.com/ios-filled/50/shopping-cart.png"
+              alt="Cart"
+              class="cart-icon"
+            />
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <section class="featured-products">
+      <div class="subtitle1">
+        <div class="subtitle">
+          <h2>Your heart is ready for a new season</h2>
+          <p>
+            Whether you're surviving, or glowing — we've got a kit
+            for you.
+          </p>
+        </div>
+      </div>
+
+      <div class="product-grid">
+        {% for product in products %}
+        <div class="product" data-id="{{ product.id }}">
+          <img src="{{ product.image.url }}" alt="{{ product.name }}" />
+          <div class="product-details">
+            <p><strong>{{ product.name }}</strong></p>
+            <p class="price">${{ product.price }}</p>
+          </div>
+          <div class="product-footer">
+            <div class="quantity-wrapper">
+              <button class="quantity-button decrease">-</button>
+              <span class="quantity-count">0</span>
+              <button class="quantity-button increase">+</button>
+            </div>
+            <button class="primary-button add-to-cart">Add to cart</button>
+          </div>
+        </div>
+
+       
+        {% empty %}
+        <p>No products available at the moment. We are preparing something new.</p>
+        {% endfor %}
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>&copy; 2025 The Breakup Survival Store. Built with tears and love.</p>
+    </footer>
+
+    <script>
+        $(document).ready(function () {
+          const userIsAuthenticated = "{{ request.user.is_authenticated|yesno:'true,false' }}" === "true";
+      
+          $(".increase").click(function () {
+            const wrapper = $(this).closest(".product-footer");
+            const count = wrapper.find(".quantity-count");
+            let current = parseInt(count.text());
+            count.text(current + 1);
+          });
+      
+          $(".decrease").click(function () {
+            const wrapper = $(this).closest(".product-footer");
+            const count = wrapper.find(".quantity-count");
+            let current = parseInt(count.text());
+            if (current > 0) {
+              count.text(current - 1);
+            }
+          });
+      
+          $(".add-to-cart").click(function () {
+            const card = $(this).closest(".product");
+            const productId = card.data("id");
+            const quantity = parseInt(card.find(".quantity-count").text());
+      
+            if (!userIsAuthenticated) {
+              alert("🛑 Please log in before adding items to your cart.");
+              return;
+            }
+      
+            if (quantity === 0) {
+              alert("Please select at least 1 item.");
+              return;
+            }
+      
+            for (let i = 0; i < quantity; i++) {
+              $.ajax({
+                url: `/add-to-cart/${productId}/`,
+                method: "GET"
+              });
+            }
+      
+            alert(`Added ${quantity} item(s) to cart!`);
+            card.find(".quantity-count").text("0");
+          });
+        });
+      </script>
+      
+  </body>
+  </html>
+  
+      
+</html>

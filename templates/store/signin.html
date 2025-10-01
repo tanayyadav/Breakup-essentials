@@ -1,0 +1,83 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign in bestie</title>
+    <link rel="stylesheet" href="{% static 'store/css/styles.css' %}" />
+  </head>
+
+  <body>
+    <section>
+      <header>
+        <div class="navbar">
+          <div class="nav-right">
+            <a href="{% url 'index' %}">
+              <img
+                src="{% static 'store/Images/CODING/Group 13.png' %}"
+                alt="Breakup Store Logo"
+                style="width: 100px; height: 100px"
+              />
+            </a>
+            <a href="{% url 'index' %}" class="nav-link active">Home</a>
+            <a href="{% url 'breakupessentials' %}" class="nav-link"
+              >Breakup Essentials</a
+            >
+            <a href="{% url 'signup' %}" class="nav-link">Sign in/Sign up</a>
+            <a href="{% url 'contact' %}" class="nav-link">Contact us</a>
+          </div>
+          <div class="nav-right">
+            <a href="{% url 'cart' %}">
+              <img
+                src="https://img.icons8.com/ios-filled/50/shopping-cart.png"
+                alt="Cart"
+                class="cart-icon"
+              />
+            </a>
+          </div>
+        </div>
+      </header>
+    </section>
+    <div class="signin">
+      <img
+        class="hugging"
+        src="{% static 'store/Images/CODING/Image 4.png' %}"
+        alt="Hugging Illustration"
+      />
+      <h1>Welcome back, we missed you ♥️</h1>
+      <h3>Sign in</h3>
+      <form method="POST" action="{% url 'signin' %}">
+        {% csrf_token %}
+        <input
+          type="text"
+          class="input-box"
+          name="username"
+          placeholder="Your Username"
+          required
+        />
+        <input
+          type="password"
+          class="input-box"
+          name="password"
+          placeholder="Your Password"
+          required
+        />
+        <p>
+          <span><input type="checkbox" /></span> Remember Me?
+        </p>
+        <button type="submit" class="sin">Sign in</button>
+        <br />
+        <br />
+        <p>
+          Don't have an account with us?
+          <a href="{% url 'signup' %}"> Sign up!</a>
+        </p>
+      </form>
+    </div>
+    <br />
+    <footer class="footer">
+      <p>&copy; 2025 The Breakup Survival Store. Built with tears and love.</p>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,116 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Your Cart</title>
+    <link rel="stylesheet" href="{% static 'store/css/styles.css' %}" />
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  </head>
+
+  <body>
+    <header>
+      <div class="navbar">
+        <div class="nav-right">
+          <a href="{% url 'index' %}">
+            <img
+              src="{% static 'store/Images/CODING/Group 13.png' %}"
+              alt="Breakup Store Logo"
+              style="width: 100px; height: 100px"
+            />
+          </a>
+          <a href="{% url 'index' %}" class="nav-link">Home</a>
+          <a href="{% url 'breakupessentials' %}" class="nav-link"
+            >Breakup Essentials</a
+          >
+          <a href="{% url 'signup' %}" class="nav-link">Sign in/Sign up</a>
+          <a href="{% url 'thankyou' %}" class="nav-link">Contact us</a>
+        </div>
+        <div class="nav-right">
+          <a href="{% url 'cart' %}">
+            <img
+              src="https://img.icons8.com/ios-filled/50/shopping-cart.png"
+              alt="Cart"
+              class="cart-icon"
+            />
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <h1>Your Cart</h1>
+
+      {% if cart_items %}
+      <div class="cart-box">
+        <div class="cart-header">
+          <div>Product</div>
+          <div>Quantity</div>
+        </div>
+
+        {% for item in cart_items %}
+        <div class="cart-item" data-id="{{ item.product.id }}">
+          <div class="product">
+            <img
+              src="{{ item.product.image.url }}"
+              alt="{{ item.product.name }}"
+            />
+            <div class="product-info">
+              <p><strong>{{ item.product.name }}</strong></p>
+              <p class="price">${{ item.product.price }}</p>
+            </div>
+          </div>
+          <div class="quantity-box">
+            <button class="decrease">-</button>
+            <span class="quantity-count">{{ item.quantity }}</span>
+            <button class="increase">+</button>
+          </div>
+        </div>
+        {% endfor %}
+
+        <button class="buy-button">Buy</button>
+      </div>
+      {% else %}
+      <p style="text-align: center; font-size: 18px">Your cart is empty 💔. Let's buy something new!   <a href="{% url 'breakupessentials' %}">
+        <button class="explore">Explore</button></p>
+      {% endif %}
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2025 The Breakup Survival Store. Built with tears and love.</p>
+    </footer>
+
+    <script>
+      $(document).ready(function () {
+        $(".increase").click(function () {
+          const item = $(this).closest(".cart-item");
+          const productId = item.data("id");
+    
+          $.get(`/add-to-cart/${productId}/`, function (data) {
+            item.find(".quantity-count").text(data.quantity);
+          });
+        });
+    
+        $(".decrease").click(function () {
+          const item = $(this).closest(".cart-item");
+          const productId = item.data("id");
+    
+          $.get(`/update-cart/${productId}/decrease/`, function (data) {
+            if (data.status === "deleted") {
+              item.remove();
+            } else {
+              item.find(".quantity-count").text(data.quantity);
+            }
+          });
+        });
+    
+        $(".buy-button").click(function () {
+          window.location.href = "{% url 'thankyou' %}";
+        });
+      });
+    </script>
+    
+    
+  </body>
+</html>

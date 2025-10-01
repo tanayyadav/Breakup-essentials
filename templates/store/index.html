@@ -1,0 +1,118 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Breakup Store</title>
+    <link rel="stylesheet" href="{% static 'store/css/styles.css' %}" />
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="navbar">
+        <div class="nav-right">
+          <a href="{% url 'index' %}">
+            <img
+              src="{% static 'store/Images/CODING/Group 13.png' %}"
+              alt="Breakup Store Logo"
+              style="width: 100px; height: 100px"
+            />
+          </a>
+          <a href="{% url 'index' %}" class="nav-link active">Home</a>
+          <a href="{% url 'breakupessentials' %}" class="nav-link"
+            >Breakup Essentials</a
+          >
+          <a href="{% url 'signup' %}" class="nav-link">Sign in/Sign up</a>
+          <a href="{% url 'contact' %}" class="nav-link">Contact us</a>
+        </div>
+        <div class="nav-right">
+          <a href="{% url 'cart' %}">
+            <img
+              src="https://img.icons8.com/ios-filled/50/shopping-cart.png"
+              alt="Cart"
+              class="cart-icon"
+            />
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-text">
+        <h1>Even endings</h1>
+        <h1>deserve softness</h1>
+        <p>Special kits for your soul.</p>
+        <a href="breakupessentials.html">
+          <button>Shop Survival Tools</button>
+        </a>
+      </div>
+      <div class="hero-image">
+        <img src="static/store/Images/CODING/image 4.png" alt="Two people hugging" />
+      </div>
+    </section>
+  
+    <section class="step">
+      <div class="choose">
+        <div style="font-size:36px;">
+          <h2>&#10084 Dear, what stage are you in?</h2>
+        </div>
+        <div style="font-size:26px;">
+          <p>No rush. Take a deep breath.</p>
+        </div>
+      </div>
+      <div class="open">
+        <div class="window window1">
+          <p>Denial: still holding on</p>
+          <a href="{% url 'breakupessentials' %}"><img src="static/store/Images/CODING/image 6.png" alt="Denial"
+              style="width:200px;height:350px;"></a>
+        </div>
+        <div class="window window2">
+          <p>Grief: cry on bed</p>
+          <a href="{% url 'breakupessentials' %}"><img src="static/store/Images/CODING/image 7.png" alt="Grief"
+              style="width:200px;height:350px;"></a>
+        </div>
+        <div class="window window3">
+          <p style="text-align:center;">Anger: burn it all</p>
+          <a href="{% url 'breakupessentials' %}"><img src="static/store/Images/CODING/image 8.png" alt="Anger"
+              style="width:200px;height:350px;"></a>
+        </div>
+        <div class="window window4">
+          <p>Glowup: better than ever</p>
+          <a href="{% url 'breakupessentials' %}"><img src="static/store/Images/CODING/image 9.png" alt="Glowup"
+              style="width:200px;height:350px;"></a>
+        </div>
+        <div class="window window5">
+          <p>Zen: healing, but still petty</p>
+          <a href="{% url 'breakupessentials' %}"><img src="static/store/Images/CODING/image 10.png" alt="Zen"
+              style="width:200px;height:350px;"></a>
+        </div>
+        <br>
+    <section>
+      <div class="light">
+        <div class="light1">
+          <h2>What would be in our kit?</h2>
+        </div>
+      </div>
+      <div class="light3">
+        <div class="light4">
+          <img style="height: 500px;width: 500px;" src="static/store/Images/CODING/subscription-boxes.jpg" alt="Breakup Store">
+        </div>
+        <div class="light5">
+          <h2>☕ Comfort Item</h2>
+          <p>A warm tea, a soft tissue, or a bath.</p>
+          <h2>🧠 Emotional Tool</h2>
+          <p>A journal, an emotional book, a radio.</p>
+          <h2>🎁 Surprise Delight</h2>
+          <p>A sticker, a matchbook and a candle cup.</p>
+          <a href="{% url 'breakupessentials' %}">
+            <button class="explore">Explore</button>
+          </a>          
+        </div>
+      </div>
+    </section>
+    <footer class="footer">
+      <p>&copy; 2025 The Breakup Survival Store. Built with tears and love.</p>
+    </footer>
+  </body>
+  </html>

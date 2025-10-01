@@ -1,0 +1,62 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Thank You</title>
+    <link rel="stylesheet" href="{% static 'store/css/styles.css' %}" />
+  </head>
+
+  <body>
+    <header>
+      <div class="navbar">
+        <div class="nav-right">
+          <a href="{% url 'index' %}">
+            <img
+              src="{% static 'store/Images/CODING/Group 13.png' %}"
+              alt="Breakup Store Logo"
+              style="width: 100px; height: 100px"
+            />
+          </a>
+          <a href="{% url 'index' %}" class="nav-link active">Home</a>
+          <a href="{% url 'breakupessentials' %}" class="nav-link"
+            >Breakup Essentials</a
+          >
+          <a href="{% url 'signup' %}" class="nav-link">Sign in/Sign up</a>
+          <a href="{% url 'contact' %}" class="nav-link">Contact us</a>
+        </div>
+        <div class="nav-right">
+          <a href="{% url 'cart' %}">
+            <img
+              src="https://img.icons8.com/ios-filled/50/shopping-cart.png"
+              alt="Cart"
+              class="cart-icon"
+            />
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <section id="Thank" style="text-align: center; padding: 40px">
+      <div class="confirmation">
+        <h1>We’ve got you covered! 💌</h1>
+        <h2>Thank you for choosing us to support your healing journey.</h2>
+        <h2>Your care package is on its way 🛍️</h2>
+        <br />
+        <img
+          src="{% static 'store/Images/CODING/shipper.png' %}"
+          alt="Courier delivering a care package"
+          style="width: 350px; height: 350px; margin-bottom: 20px"
+        />
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>
+        &copy; 2025 The Breakup Survival Store. Built with tissues, tears, and
+        love.
+      </p>
+    </footer>
+  </body>
+</html>

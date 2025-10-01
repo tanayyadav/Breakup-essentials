@@ -1,0 +1,79 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign in bestie</title>
+    <link rel="stylesheet" href="{% static 'store/css/styles.css' %}" />
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+
+<body>
+    <section>
+        <header>
+            <div class="navbar">
+              <div class="nav-right">
+                <a href="{% url 'index' %}">
+                  <img src="{% static 'store/Images/CODING/Group 13.png' %}" alt="Breakup Store Logo"
+                       style="width:100px;height:100px;">
+                </a>
+                <a href="{% url 'index' %}" class="nav-link active">Home</a>
+                <a href="{% url 'breakupessentials' %}" class="nav-link">Breakup Essentials</a>
+                <a href="{% url 'signup' %}" class="nav-link">Sign in/Sign up</a>
+                <a href="{% url 'contact' %}" class="nav-link">Contact us</a>
+              </div>
+              <div class="nav-right">
+                <a href="{% url 'cart' %}">
+                  <img src="https://img.icons8.com/ios-filled/50/shopping-cart.png" alt="Cart" class="cart-icon" />
+                </a>
+              </div>
+            </div>
+          </header>
+          
+        <section id="contact">
+            <div class="contact-wrapper">
+                <h2>Contact</h2>
+                <br>
+                <p>Please contact our team in case you need more information or feedback about our product and services.
+                </p>
+                <br>
+                <p>Email us: breakupsurvivalteam@gmail.com</p>
+                <br>
+                <p>Phone: +211 112 223</p>
+                <br>
+                <div class="social-media">
+                    <a href="https://www.facebook.com/profile.php?id=100068181044178" target="_blank">
+                        <img src="{% static 'store/Images/CODING/facebook.png' %}" alt="Facebook">
+                    </a>
+                    <a href="https://www.instagram.com/embracingyoutherapy/" target="_blank">
+                        <img src="{% static 'store/Images/CODING/instagram.png' %}" alt="Instagram">
+                    </a>
+                    <br>
+                    <br>
+                    <p>Or find us at our office on <a href="https://maps.app.goo.gl/FopvoCPKUjKM5Ki89"
+                            target="_blank">Google Maps</a>.</p>
+                </div>
+                <br>
+                <br>
+                <div class="contact-container">
+                    <form action="#" method="POST">
+                        <label for="name">Your name</label>
+                        <input type="text" id="name" name="name" placeholder="Please enter your name" required>
+                        <label for="email">Your Email</label>
+                        <input type="email" id="email" name="email" placeholder="Please enter your email" required>
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" rows="5" placeholder="Please write your message"
+                            required></textarea>
+                        <button class="submit" type="submit">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+        <footer class="footer">
+            <p>&copy; 2025 The Breakup Survival Store. Built with tears and love.</p>
+        </footer>
+</body>
+
+</html>
